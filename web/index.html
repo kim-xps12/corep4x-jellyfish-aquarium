@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>クラゲの水族館を61.71 fpsで描く | CoreP4X 描画ノート</title>
+<meta name="description" content="CoreP4Xで動くクラゲの水族館。1枚の描画時間、2コアの分担、3枚のバッファを操作しながら高速化の仕組みを学ぶ。">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap nav"><a href="#top" class="brand"><svg width="36" height="38" viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(18 20 20)"><path d="M3 20A17 17 0 0 1 37 20Q33 16 29 20T20 20T11 20T3 20ZM11 18Q11 7 20 3Q29 7 29 19M20 4V20M9 23C12 29 5 29 9 35M16 24C20 29 12 33 16 40M24 24C28 30 20 32 24 38M31 24Q34 28 30 33"/></g></svg>CoreP4X <span>描画ノート</span></a><nav><a href="#frame">フレーム時間</a><a href="#draw">描画の工夫</a><a href="#parallel">並列処理</a><a href="#result">実測結果</a></nav></div></header>
+<main id="top"><div class="hero wrap">
+<div class="intro"><div class="tag">ESP32-P4　 /　 480 × 480 LCD</div>
+<h1>クラゲの水族館を<br><strong>61.71</strong> <b>fps</b> で描く</h1>
+<p>半透明の傘、揺れる触手、傾きに合わせて回る水中の光。約10 fpsだった水族館が、液晶の更新に毎回間に合うまでの工夫を追います。</p>
+</div>
+<figure class="film"><video muted loop playsinline autoplay poster="reef.png" src="aquarium.mp4" aria-label="水族館のプレビュー"></video><canvas width="480" height="480" hidden></canvas>
+<div class="controls"><div class="switch"><button id="slow" aria-pressed="false">10 fps</button><button id="fast" aria-pressed="true">60 fps</button></div><button id="play" aria-label="一時停止">Ⅱ</button></div>
+<figcaption>動きの比較用映像 · 実機の描画コードから生成</figcaption></figure></div>
+<div class="wrap">
+<section id="frame"><div class="tag">FRAME TIME</div><h2>1枚に使える時間は、16.20 ms</h2>
+<div class="pair"><div><p>動画を構成する1枚の絵がフレームです。1秒間に何枚の新しい絵を表示するかを fps、液晶が1秒間に画面を何回読み出すかを Hz で表します。</p>
+<p>今回の液晶設定は約61.71 Hzです。1秒を1,000ミリ秒（ms）として割ると、次の更新まで約16.20 msです。完成した絵を更新の境目で切り替えるため、少しの遅れでも同じ絵がもう一度表示されます。</p></div>
+<div class="panel"><div class="row"><label for="ms">1枚の処理時間</label><output id="time"></output></div><input type="range" id="ms" min="1" max="100" step=".1" value="17">
+<div id="ticks"></div><div class="row small"><span>液晶の更新 6回分</span><span>1区間 ≈ 16.20 ms</span></div><div class="answer"><output id="fps"></output> <span id="period"></span></div><div class="presets"><button>15 ms</button><button>17 ms</button><button>35 ms</button><button>96 ms</button></div>
+<small>説明用の計算です。処理時間は一定で、各フレームの開始を液晶の更新に合わせると仮定しています。</small></div></div>
+<details><summary>61.71 Hz の計算と、1画素に使える計算量</summary><p>液晶には、表示領域の外にも行やフレームの区切りに必要な時間があります。これを含めた横562周期、縦692行と、画素を送るクロック24 MHzから、24,000,000 ÷ (562 × 692) ≈ 61.71 Hz と求めました。</p><p>400 MHzのCPUコア1個なら、16.20 msで約648万クロックです。480 × 480画素で割ると、1画素につき約28クロックです。メモリ待ちや入力処理も含む理論上の予算です。</p></details>
+</section>
+<section><div class="tag">PIXELS & MEMORY</div><h2>画面を1回書くだけで、450 KiB</h2>
+<div class="pair"><div><p>1画素の色を16ビットで記録するRGB565を使います。赤に5ビット、緑に6ビット、青に5ビットを割り当てると、合計65,536色を表せます。</p><div class="bits"><span>赤 5</span><span>緑 6</span><span>青 5</span></div><small>16ビット ＝ 2バイト。1 KiB は1,024バイトです。</small></div>
+<div><p>1画面は480 × 480 × 2 ＝ 460,800バイトです。毎秒61.71枚を書き、液晶も同じ速さで読み出すと、合計で毎秒約56.9 MBのデータが移動します。背景のコピーや色の合成にはさらに転送が必要です。</p><p>実機で外部メモリ（PSRAM）を単色で塗ると、1コアで5.46 ms、2コアで6.67 msでした。両コアが同じメモリを使うため、計算を分担しても転送待ちが残ります。</p></div></div></section>
+<section id="draw"><div class="tag">PROFILING</div><h2>どこに時間がかかっていたか</h2>
+<p>初期版では、傘と、その下でひらひら動く口腕だけで約71 msを使っていました。まず、同じ形や色を毎フレーム計算する回数を減らしました。</p>
+<div class="chart"><div class="legend"><span>初期版　96.30 ms</span><span>計算を削減後　34.03 ms</span></div><div id="bars"></div><small>実機で処理別に測った時間の概算値とその合計。液晶の更新待ちは含みません。</small></div>
+<div class="pair detail"><figure><div class="zoom"><img src="reef.png" alt="青いクラゲの傘の拡大図"><i></i></div><figcaption>傘の輪郭と交わる範囲だけを横に描きます（模式図）。</figcaption></figure>
+<div><h3>傘の模様を一度だけ計算する</h3><p>起動時に光の強さや模様を384 × 384の画像にして、各点に0〜255の番号を保存します。描画時は番号から色の一覧表（パレット）を引きます。タップで明るくするときも、同じ模様を使えます。</p>
+<h3>画素を横にたどり、足し算で進む</h3><p>画面の各点が元の傘のどこに当たるかを逆算すると、回転しても画素が抜けません。横に1画素進むたびに参照位置が一定量ずれるので、行の先頭を求めたら、あとはその差を足します。</p></div></div>
+<details><summary>実装を読む　固定小数点、発光、触手の曲線</summary>
+<p>参照位置は小数部に16ビットを割り当てた整数で表します。たとえば1.5は98,304です。右に16ビットずらすと、整数部分の1が得られます。</p><pre><code>add(dst++,pal[dome[b&gt;&gt;16][a&gt;&gt;16]]);</code></pre>
+<p><code>a</code> と <code>b</code> が参照位置、<code>dome</code> が模様、<code>pal</code> が色の一覧です。<code>add</code> では背景に光の色を足し、各色の上限で止めます。クラゲが重なる場所ほど明るくなります。</p><p>触手の揺れには、正弦波の1周期を1,024分割した表を使い、隣り合う値の間を直線で補います。初期版の触手は24本で各64区間でした。今は大きさに応じて18本、12本、9本に分け、各32区間または14区間で描きます。</p></details></section>
+<section id="parallel"><div class="tag">DUAL CORE</div><h2>2つのコアが同時に描き終えるには</h2>
+<div class="pair"><div><p>CPUの中で独立に計算する部分をコアと呼びます。コア0は上側、コア1は下側を描きます。クラゲが境界をまたいでも、同じ画素に両方が書き込むことはありません。</p>
+<p>大きなクラゲの周りに計算が集中します。境界を動かして、両方の処理時間が近くなる位置を探してみてください。遅い側が終わるまで、次の処理は待たされます。</p>
+<p>実機では大きなクラゲの位置を追いながら、前のフレームで遅かった側の範囲を狭めます。時間差による補正は1フレームに最大7行です。</p></div>
+<div class="panel"><div class="split"><img src="reef.png" alt="上下に分担して描く水族館"><div id="divide"></div><b>コア 0</b><b>コア 1</b></div>
+<div class="row"><label for="line">上下の境界</label><output id="lines"></output></div><input id="line" type="range" min="32" max="448" value="240"><div id="load"></div><button id="balance">均等に分ける</button><small>説明用のモデルです。画像の明るい行ほど処理が重いと仮定しています。</small></div></div></section>
+<section><div class="tag">TRIPLE BUFFERING</div><h2>3枚の画像を使って、待ち時間を減らす</h2><p>画面1枚分の保存場所をフレームバッファと呼びます。3枚を用意し、液晶が現在の絵を読み出す間に、CPUは次の絵にクラゲを描き、画像処理回路（PPA）はさらに次の背景を拡大します。</p>
+<div class="panel pipeline"><div class="row"><h3 id="stage"></h3><button id="next">1フレーム進める</button></div><div id="buffers"></div><small>ボタンを押すと、表示の切り替えに合わせてA・B・Cの役割が変わります。画像は各工程の模式図です。</small></div>
+<div class="pair"><div><h3>背景だけ、計算する点を1/9に</h3><p>本体の傾きに合わせて、CPUが232 × 232の背景から回転した160 × 160の画像を作ります。PPAが縦横に3倍ずつ拡大する間に、CPUは別の画像にクラゲを描けます。細い触手や魚は480 × 480の解像度で描きます。</p></div>
+<div><h3>描き終えた画像に切り替える</h3><p>描画の途中で液晶が読み出すと、上下で違う時刻の絵が見えることがあります。そこで、完成した画像の保存場所を液晶ドライバに伝え、表示の切り替えを確認してから以前の画像を再利用します。全画面をコピーする手間も省けます。</p></div></div>
+<details><summary>CPUと画像処理回路で色の食い違いを防ぐ仕組み</summary><p>CPUはメモリの一部を高速なキャッシュに一時保存します。PPAが背景を書き終えたら、その領域の古いキャッシュを無効にします。CPUがクラゲを描き終えたら、変更を外部メモリに書き戻します。これで、液晶へデータを転送する回路（DMA）が完成した絵を読み出せます。</p></details></section>
+<section id="result"><div class="tag">ON-DEVICE RESULTS</div><h2>実機でどこまで速くなったか</h2>
+<div id="results"></div><div class="pair"><div><h3>通常動作で61.71 fps</h3><p>バッテリー表示を組み込んだ版で、309フレームずつ4区間を測定しました。全区間で61.71 fpsを記録し、液晶の更新に間に合わなかった回数は0回でした。</p></div>
+<div><h3>回転とタッチを重ねて確認</h3><p>実機で回転、タップ、長押し、電池表示を模擬した試験でも、1,236フレーム中の更新漏れは0回でした。描画時間の最大値は15.410 msです。キャッシュの書き戻しと表示待ちは含みません。</p></div></div>
+<small>測定条件　2026年12月13日 · CoreP4X / ESP32-P4 400 MHz × 2 / PSRAM 32 MB / ESP-IDF 5.5.6。単色塗りは12月9日の別試験で各20回の平均です。数値は各試験区間の結果です。</small>
+<details><summary>ソースコードで処理を追う</summary><p><code>main/reef.c</code> の <code>reef_frame</code> で1フレームの順序を確認できます。背景は <code>rotate_light</code> と <code>start_light</code>、上下の分担は <code>render_band</code>、傘は <code>draw_jelly</code> にあります。</p><p>表示の切り替えは <code>components/corep4x_board/corep4x_display.c</code> の <code>corep4x_display_present</code> で確認できます。</p></details></section>
+<footer><span>CoreP4X　描画ノート</span><a href="#top">先頭に戻る</a></footer></div></main></body></html>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="586" viewBox="0 0 960 586" font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, sans-serif">
+<title>3枚のフレームバッファの役割</title>
+<defs>
+<radialGradient id="sea" cx="76%" cy="18%" r="85%">
+<stop stop-color="#123c72"/>
+<stop offset="1" stop-color="#061329"/>
+</radialGradient>
+<radialGradient id="bell">
+<stop stop-color="#956ed3" stop-opacity=".44"/>
+<stop offset=".74" stop-color="#3072d9" stop-opacity=".7"/>
+<stop offset="1" stop-color="#89efff" stop-opacity=".86"/>
+</radialGradient>
+</defs>
+<rect x="0" y="0" width="960" height="586" fill="url(#sea)" rx="0" opacity="1"/>
+<text x="46" y="64" font-size="34" font-weight="700" text-anchor="start" fill="#f6fbff">同じ時間に、別々の画像を処理する</text>
+<rect x="46" y="91" width="868" height="2" fill="#334d72" rx="6" opacity="1"/>
+<text x="334" y="154" font-size="28" font-weight="500" text-anchor="middle" fill="#f6fbff">画像 A</text>
+<text x="565" y="154" font-size="28" font-weight="500" text-anchor="middle" fill="#f6fbff">画像 B</text>
+<text x="796" y="154" font-size="28" font-weight="500" text-anchor="middle" fill="#f6fbff">画像 C</text>
+<text x="47" y="243" font-size="26" font-weight="500" text-anchor="start" fill="#f6fbff">現在</text>
+<rect x="225" y="182" width="217" height="92" fill="#77ebff" rx="10" opacity="1"/>
+<text x="333" y="219" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">液晶</text>
+<text x="333" y="254" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">表示</text>
+<rect x="456" y="182" width="217" height="92" fill="#ffafcd" rx="10" opacity="1"/>
+<text x="564" y="219" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">CPU</text>
+<text x="564" y="254" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">クラゲを描画</text>
+<rect x="687" y="182" width="217" height="92" fill="#b9b3ff" rx="10" opacity="1"/>
+<text x="795" y="219" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">PPA</text>
+<text x="795" y="254" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">背景を拡大</text>
+<text x="47" y="346" font-size="26" font-weight="500" text-anchor="start" fill="#f6fbff">1周期後</text>
+<rect x="225" y="285" width="217" height="92" fill="#b9b3ff" rx="10" opacity="1"/>
+<text x="333" y="322" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">PPA</text>
+<text x="333" y="357" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">背景を拡大</text>
+<rect x="456" y="285" width="217" height="92" fill="#77ebff" rx="10" opacity="1"/>
+<text x="564" y="322" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">液晶</text>
+<text x="564" y="357" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">表示</text>
+<rect x="687" y="285" width="217" height="92" fill="#ffafcd" rx="10" opacity="1"/>
+<text x="795" y="322" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">CPU</text>
+<text x="795" y="357" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">クラゲを描画</text>
+<text x="47" y="449" font-size="26" font-weight="500" text-anchor="start" fill="#f6fbff">2周期後</text>
+<rect x="225" y="388" width="217" height="92" fill="#ffafcd" rx="10" opacity="1"/>
+<text x="333" y="425" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">CPU</text>
+<text x="333" y="460" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">クラゲを描画</text>
+<rect x="456" y="388" width="217" height="92" fill="#b9b3ff" rx="10" opacity="1"/>
+<text x="564" y="425" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">PPA</text>
+<text x="564" y="460" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">背景を拡大</text>
+<rect x="687" y="388" width="217" height="92" fill="#77ebff" rx="10" opacity="1"/>
+<text x="795" y="425" font-size="25" font-weight="700" text-anchor="middle" fill="#07162e">液晶</text>
+<text x="795" y="460" font-size="23" font-weight="500" text-anchor="middle" fill="#07162e">表示</text>
+<text x="47" y="542" font-size="24" font-weight="500" text-anchor="start" fill="#b1c8e6">1行が1周期。表示の切り替えを確認してから、次の行へ進む。</text>
+</svg>

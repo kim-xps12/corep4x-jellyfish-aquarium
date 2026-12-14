@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, sans-serif">
+<title>液晶の更新と処理時間</title>
+<defs>
+<radialGradient id="sea" cx="76%" cy="18%" r="85%">
+<stop stop-color="#123c72"/>
+<stop offset="1" stop-color="#061329"/>
+</radialGradient>
+<radialGradient id="bell">
+<stop stop-color="#956ed3" stop-opacity=".44"/>
+<stop offset=".74" stop-color="#3072d9" stop-opacity=".7"/>
+<stop offset="1" stop-color="#89efff" stop-opacity=".86"/>
+</radialGradient>
+</defs>
+<rect x="0" y="0" width="960" height="540" fill="url(#sea)" rx="0" opacity="1"/>
+<text x="46" y="64" font-size="34" font-weight="700" text-anchor="start" fill="#f6fbff">処理時間が 2 ms 延びると何が変わるか</text>
+<rect x="46" y="91" width="868" height="2" fill="#334d72" rx="6" opacity="1"/>
+<text x="198" y="150" font-size="24" font-weight="500" text-anchor="middle" fill="#b1c8e6">0</text>
+<rect x="197" y="164" width="2" height="258" fill="#334d72" rx="6" opacity="1"/>
+<text x="372" y="150" font-size="24" font-weight="500" text-anchor="middle" fill="#b1c8e6">16.2</text>
+<rect x="371" y="164" width="2" height="258" fill="#334d72" rx="6" opacity="1"/>
+<text x="546" y="150" font-size="24" font-weight="500" text-anchor="middle" fill="#b1c8e6">32.4</text>
+<rect x="545" y="164" width="2" height="258" fill="#334d72" rx="6" opacity="1"/>
+<text x="720" y="150" font-size="24" font-weight="500" text-anchor="middle" fill="#b1c8e6">48.6</text>
+<rect x="719" y="164" width="2" height="258" fill="#334d72" rx="6" opacity="1"/>
+<text x="894" y="150" font-size="24" font-weight="500" text-anchor="middle" fill="#b1c8e6">64.8</text>
+<rect x="893" y="164" width="2" height="258" fill="#334d72" rx="6" opacity="1"/>
+<text x="48" y="150" font-size="23" font-weight="500" text-anchor="start" fill="#b1c8e6">時刻（ms）</text>
+<text x="46" y="224" font-size="32" font-weight="500" text-anchor="start" fill="#77ebff">15 ms</text>
+<text x="46" y="268" font-size="23" font-weight="500" text-anchor="start" fill="#b1c8e6">61.71 fps</text>
+<rect x="198" y="189" width="172" height="55" fill="#1c385f" rx="6" opacity="1"/>
+<rect x="198" y="189" width="161.11111111111111" height="55" fill="#77ebff" rx="6" opacity="1"/>
+<text x="220" y="226" font-size="24" font-weight="500" text-anchor="start" fill="#07162e">描画 1</text>
+<text x="372" y="280" font-size="22" font-weight="500" text-anchor="middle" fill="#f6fbff">表示</text>
+<rect x="372" y="189" width="172" height="55" fill="#1c385f" rx="6" opacity="1"/>
+<rect x="372" y="189" width="161.11111111111111" height="55" fill="#77ebff" rx="6" opacity="1"/>
+<text x="394" y="226" font-size="24" font-weight="500" text-anchor="start" fill="#07162e">描画 2</text>
+<text x="546" y="280" font-size="22" font-weight="500" text-anchor="middle" fill="#f6fbff">表示</text>
+<rect x="546" y="189" width="172" height="55" fill="#1c385f" rx="6" opacity="1"/>
+<rect x="546" y="189" width="161.11111111111111" height="55" fill="#77ebff" rx="6" opacity="1"/>
+<text x="568" y="226" font-size="24" font-weight="500" text-anchor="start" fill="#07162e">描画 3</text>
+<text x="720" y="280" font-size="22" font-weight="500" text-anchor="middle" fill="#f6fbff">表示</text>
+<rect x="720" y="189" width="172" height="55" fill="#1c385f" rx="6" opacity="1"/>
+<rect x="720" y="189" width="161.11111111111111" height="55" fill="#77ebff" rx="6" opacity="1"/>
+<text x="742" y="226" font-size="24" font-weight="500" text-anchor="start" fill="#07162e">描画 4</text>
+<text x="894" y="280" font-size="22" font-weight="500" text-anchor="middle" fill="#f6fbff">表示</text>
+<text x="46" y="359" font-size="32" font-weight="500" text-anchor="start" fill="#ffafcd">17 ms</text>
+<text x="46" y="403" font-size="23" font-weight="500" text-anchor="start" fill="#b1c8e6">30.86 fps</text>
+<rect x="198" y="324" width="346" height="55" fill="#1c385f" rx="6" opacity="1"/>
+<rect x="198" y="324" width="182.5925925925926" height="55" fill="#ffafcd" rx="6" opacity="1"/>
+<text x="220" y="361" font-size="24" font-weight="500" text-anchor="start" fill="#07162e">描画 1</text>
+<text x="546" y="415" font-size="22" font-weight="500" text-anchor="middle" fill="#f6fbff">表示</text>
+<rect x="546" y="324" width="346" height="55" fill="#1c385f" rx="6" opacity="1"/>
+<rect x="546" y="324" width="182.5925925925926" height="55" fill="#ffafcd" rx="6" opacity="1"/>
+<text x="568" y="361" font-size="24" font-weight="500" text-anchor="start" fill="#07162e">描画 2</text>
+<text x="894" y="415" font-size="22" font-weight="500" text-anchor="middle" fill="#f6fbff">表示</text>
+<text x="45" y="491" font-size="24" font-weight="500" text-anchor="start" fill="#b1c8e6">計算例　色の部分が処理時間。完了後、次の縦線で絵を切り替える。</text>
+</svg>
