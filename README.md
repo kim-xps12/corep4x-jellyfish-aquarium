@@ -5,7 +5,8 @@
 [プレビュー動画](web/aquarium.mp4) · [描画の高速化について](docs/kurage-rendering/index.md) · [解説ページ](web/index.html)
 
 解説ページはダウンロード後に `web/index.html` をブラウザで開いてください。
-水族館の着想は [@ganma_cat さんの投稿](https://x.com/ganma_cat/status/2131628581004681263) と [ASTRA](https://astra-63.pages.dev/) から得ました。
+
+本プロジェクトは、[@ganma_cat さんの投稿](https://x.com/ganma_cat/status/2131628581004681263)で紹介された Web アプリ「[ASTRA](https://astra-63.pages.dev/)」に着想を得て、M5Stack CoreP4X 向けに独自に実装したクラゲの水族館です。
 
 通常のビルドでは、480×480 の画面に青いクラゲ 4 匹とピンクのクラゲ 1 匹を表示します。
 水をタップすると波紋が広がり、近くのクラゲが寄ってきます。
@@ -141,6 +142,6 @@ CPU 400 MHz、PSRAM 200 MHz、L2 キャッシュ 128 KB（行 64 B）。表示�
 
 ## ライセンス
 
-本プロジェクトのオリジナル部分は [MIT License](LICENSE) で公開しています。
+本リポジトリの [MIT License](LICENSE) は、本プロジェクトで独自に作成した部分に適用されます。参考元の「ASTRA」のコードや画像などの著作物に対する利用許諾は含みません。
 
 同梱の ST7102 液晶ドライバ（`components/esp_lcd_st7102/`）には [Apache License 2.0](components/esp_lcd_st7102/license.txt) が適用されます。出典と変更点は [NOTICE.md](components/esp_lcd_st7102/NOTICE.md) を参照してください。
