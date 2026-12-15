@@ -138,3 +138,9 @@ CPU 400 MHz、PSRAM 200 MHz、L2 キャッシュ 128 KB（行 64 B）。表示�
 - PPA は出力範囲のキャッシュを無効化する。CPU が描いて書き戻していない画素は消えるので、CPU 描画 → 書き戻し → PPA の順にする。
 - DMA がフレームバッファへ書いた後に CPU が同じ範囲へ描くときは、先にその範囲を無効化（M2C）する。
 - macOS で USB Serial/JTAG のポートを開くと、DTR と RTS の切り替わる順によってはチップがリセットされる。DTR=1、RTS=0 で開けばリセットされない。
+
+## ライセンス
+
+本プロジェクトのオリジナル部分は [MIT License](LICENSE) で公開しています。
+
+同梱の ST7102 液晶ドライバ（`components/esp_lcd_st7102/`）には [Apache License 2.0](components/esp_lcd_st7102/license.txt) が適用されます。出典と変更点は [NOTICE.md](components/esp_lcd_st7102/NOTICE.md) を参照してください。
